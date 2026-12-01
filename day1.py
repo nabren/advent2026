@@ -5,7 +5,7 @@ from math import prod
 from pathlib import Path
 
 input_path = Path(__file__).resolve().parent
-with open(f"{input_path}\\day1.input", encoding="utf-8") as day1_input:
+with open(input_path.joinpath("day1.input"), encoding="utf-8") as day1_input:
   id_counts = Counter(int(line) for line in day1_input)
 
 if len(id_counts) < 3:
