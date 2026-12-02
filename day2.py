@@ -27,21 +27,9 @@ for waypoint in program:
 print(distance)
 
 # Part 2: Starting at a red waypoint, what distance would the rearranged program cause the robot to travel?
-waypoint_counts = Counter(program)
-next_highest = {"r": "v", "o": "r", "y": "o", "g": "y", "b": "g", "v": "b"}
+max_distance = 6 * len(program)
 position = "r"
-distance = 0
+unique_nodes = set(program)
+penalty = max((6 - waypoints[position][node] for node in unique_nodes), default=0)
 
-for _ in range(len(program)):
-  if waypoint_counts[position] > 0:
-    waypoint = position
-  else:
-    waypoint = next_highest[position]
-    while waypoint_counts[waypoint] == 0:
-      waypoint = next_highest[waypoint]
-
-  waypoint_counts[waypoint] -= 1
-  distance += waypoints[position][waypoint]
-  position = waypoint
-
-print(distance)
+print(max_distance - penalty)
