@@ -29,7 +29,7 @@ print(distance)
 # Part 2: Starting at a red waypoint, what distance would the rearranged program cause the robot to travel?
 max_distance = 6 * len(program)
 position = "r"
-unique_nodes = set(program)
-penalty = max((6 - waypoints[position][node] for node in unique_nodes), default=0)
+unique_waypoints = set(program)
+penalty = max((6 - waypoints[position][waypoint] for waypoint in unique_waypoints), default=0)
 
 print(max_distance - penalty)
